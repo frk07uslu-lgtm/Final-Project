@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TERRAVOX — Bio-Acoustic &amp; Aeroponic Gastronomy | Antalya</title>
+<style>
+  :root {
+    --forest: #172B21;
+    --forest-light: #244032;
+    --copper: #C4824E;
+    --copper-soft: #E5B890;
+    --cream: #F6F4EF;
+    --stone: #EAE6DD;
+    --ink: #1C1F1D;
+    --muted: #5A635E;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    line-height: 1.75;
+  }
+  .sans {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(23, 43, 33, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(196, 130, 78, 0.3);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand-title {
+    color: var(--cream);
+    font-size: 1.4rem;
+    letter-spacing: 0.28em;
+    font-weight: normal;
+  }
+  nav a {
+    color: var(--stone);
+    text-decoration: none;
+    margin-left: 1.8rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  nav a:hover {
+    color: var(--copper-soft);
+  }
+  .hero {
+    position: relative;
+    min-height: 86vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--cream);
+    background: linear-gradient(rgba(15, 28, 21, 0.62), rgba(15, 28, 21, 0.78)),
+                url('images/exterior.jpg') center/cover no-repeat;
+    padding: 4rem 1.5rem;
+  }
+  .hero-inner {
+    max-width: 860px;
+  }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--copper);
+    color: var(--copper-soft);
+    padding: 0.35rem 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: normal;
+    letter-spacing: 0.14em;
+    margin-bottom: 1.2rem;
+  }
+  .hero p {
+    font-size: 1.18rem;
+    color: #E3DFD7;
+    max-width: 680px;
+    margin: 0 auto 2.2rem;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--copper);
+    color: #fff;
+    padding: 0.9rem 2.2rem;
+    text-decoration: none;
+    letter-spacing: 0.16em;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    transition: background 0.3s;
+  }
+  .btn-primary:hover {
+    background: #A96B3B;
+  }
+  section {
+    padding: 5.5rem 6%;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .section-label {
+    color: var(--copper);
+    font-size: 0.8rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-weight: normal;
+    color: var(--forest);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.04em;
+  }
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .logo-card {
+    background: #fff;
+    padding: 2rem;
+    border: 1px solid #DFDBD0;
+    box-shadow: 0 18px 40px rgba(23, 43, 33, 0.07);
+    text-align: center;
+  }
+  .logo-card img {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 4px;
+  }
+  .logo-caption {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .story-block p {
+    margin-bottom: 1.2rem;
+    color: #2D3330;
+    font-size: 1.05rem;
+  }
+  .menu-bg {
+    background: var(--stone);
+    max-width: 100%;
+    padding: 5.5rem 6%;
+  }
+  .menu-container {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.2rem;
+    margin-top: 2.5rem;
+  }
+  .dish-card {
+    background: var(--cream);
+    border: 1px solid #D8D2C5;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+  }
+  .dish-card:hover {
+    transform: translateY(-5px);
+  }
+  .dish-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+  }
+  .dish-body {
+    padding: 1.7rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dish-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #DFDBD0;
+    padding-bottom: 0.6rem;
+  }
+  .dish-header h3 {
+    font-size: 1.25rem;
+    font-weight: normal;
+    color: var(--forest);
+  }
+  .price {
+    color: var(--copper);
+    font-weight: bold;
+    font-size: 1.05rem;
+  }
+  .freq-badge {
+    display: inline-block;
+    background: var(--forest);
+    color: var(--copper-soft);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+  }
+  .dish-desc {
+    font-size: 0.96rem;
+    color: #3A423E;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .gallery-item {
+    background: #fff;
+    border: 1px solid #DFDBD0;
+    overflow: hidden;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-item figcaption {
+    padding: 1.2rem 1.5rem;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+  .video-section {
+    background: var(--forest);
+    color: var(--cream);
+    max-width: 100%;
+    padding: 5.5rem 6%;
+  }
+  .video-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .video-inner h2 {
+    color: var(--cream);
+  }
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    margin-top: 2.2rem;
+    border: 2px solid var(--copper);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  }
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .video-note {
+    margin-top: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--copper-soft);
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0 3.5rem;
+  }
+  .metric-box {
+    background: #fff;
+    border-left: 4px solid var(--copper);
+    padding: 1.6rem;
+    box-shadow: 0 8px 24px rgba(23, 43, 33, 0.05);
+  }
+  .metric-value {
+    font-size: 2rem;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .metric-label {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  .founders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .founder-card {
+    background: #fff;
+    border: 1px solid #DFDBD0;
+    padding: 2rem;
+  }
+  .founder-role {
+    color: var(--copper);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .founder-card h3 {
+    font-size: 1.35rem;
+    font-weight: normal;
+    color: var(--forest);
+    margin-bottom: 0.9rem;
+  }
+  .founder-card p {
+    font-size: 0.95rem;
+    color: #3B423F;
+  }
+  footer {
+    background: #101E17;
+    color: #CFCBC2;
+    padding: 4rem 6% 2.5rem;
+    border-top: 2px solid var(--copper);
+  }
+  .footer-grid {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  footer h4 {
+    color: var(--copper-soft);
+    font-weight: normal;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  footer p {
+    font-size: 0.94rem;
+    margin-bottom: 0.5rem;
+  }
+  .copyright {
+    max-width: 1240px;
+    margin: 1.8rem auto 0;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #8C9690;
+  }
+  @media (max-width: 860px) {
+    .split-grid, .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    nav {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-title">TERRAVOX</div>
+  <nav class="sans">
+    <a href="#identity">Brand &amp; Logo</a>
+    <a href="#menu">Sonic Menu</a>
+    <a href="#spaces">Architecture</a>
+    <a href="#film">Short Film</a>
+    <a href="#operations">Capacity &amp; Founders</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag sans">Antalya &bull; Bio-Acoustic &amp; Aeroponic Gastronomy</span>
+    <h1>WHERE LIVING ROOTS RESONATE ON THE PALATE</h1>
+    <p>TERRAVOX merges vertical aeroponic harvesting with psychoacoustic table resonance—tuning specific low-frequency soundwaves to amplify natural sweetness, umami depth, and aromatic volatility in every course.</p>
+    <a href="#menu" class="btn-primary sans">Explore the Sensory Menu</a>
+  </div>
+</div>
+
+<!-- 1. LOGO & STORY -->
+<section id="identity">
+  <div class="split-grid">
+    <div class="logo-card">
+      <img src="images/logo.jpg" alt="TERRAVOX Official Emblem">
+      <p class="logo-caption">The TERRAVOX Emblem: Botanical Root Systems Converging into Harmonic Soundwaves</p>
+    </div>
+    <div class="story-block">
+      <span class="section-label sans">01 &mdash; Brand Genesis &amp; Emblem Narrative</span>
+      <h2>The Story Behind the TERRAVOX Mark</h2>
+      <p>The name <strong>TERRAVOX</strong> unites two Latin roots: <em>Terra</em> (living earth) and <em>Vox</em> (voice or resonance). Founded in Antalya by culinary innovators <strong>Onur Civan</strong>, <strong>Furkan Uslu</strong>, and <strong>Murat Efe Er&uuml;nsal</strong>, the restaurant challenges the boundary between botany, acoustics, and contemporary Mediterranean haute cuisine.</p>
+      <p>Our emblem illustrates an underground botanical root network seamlessly transforming upward into an acoustic waveform. The deep forest green represents our closed-loop aeroponic micro-farms built directly into the dining room walls, where herbs grow without soil using 95% less water. The warm copper-gold frequencies symbolize the calibrated acoustic transducers embedded beneath each walnut dining table.</p>
+      <p>Research in cross-modal perception demonstrates that subtle harmonic vibrations alter how human taste receptors perceive bitterness, salinity, and sweetness. At TERRAVOX, every plate is harvested within four meters of your table and paired with an individualized soundscape that completes the seasoning without adding excess sugar or sodium.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. RESTAURANT MENU WITH REALISTIC IMAGES -->
+<div class="menu-bg" id="menu">
+  <div class="menu-container">
+    <span class="section-label sans">02 &mdash; Curated Tasting &amp; &Agrave; La Carte</span>
+    <h2>Bio-Acoustic Seasonal Menu</h2>
+    <p style="max-width: 740px; color: var(--muted);">Each dish is harvested seconds prior to plating from our vertical botanical walls and served alongside a dedicated acoustic frequency profile transmitted through your table's copper resonance disc.</p>
+
+    <div class="menu-grid">
+      <article class="dish-card">
+        <img src="images/dish-octopus.jpg" alt="Charred Mediterranean Octopus over Smoked Fava Emulsion">
+        <div class="dish-body">
+          <div>
+            <span class="freq-badge sans">Acoustic Pairing: 174 Hz &bull; Deep Marine Resonance</span>
+            <div class="dish-header">
+              <h3>Aegean Ember Octopus &amp; Borage</h3>
+              <span class="price sans">&euro;34</span>
+            </div>
+            <p class="dish-desc">Line-caught Antalya octopus slow-braised in sea fennel broth and finished over olive-wood embers. Plated atop velvety smoked fava bean emulsion, cold-pressed early-harvest olive oil droplets, and freshly snipped blue borage blossoms from Wall Unit A-02.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="dish-card">
+        <img src="images/dish-lamb.jpg" alt="Wild Oregano and Pistachio Ash Dry-Aged Lamb Loin">
+        <div class="dish-body">
+          <div>
+            <span class="freq-badge sans">Acoustic Pairing: 285 Hz &bull; Warm Umami Harmonic</span>
+            <div class="dish-header">
+              <h3>Taurus Herb-Crusted Lamb Loin</h3>
+              <span class="price sans">&euro;46</span>
+            </div>
+            <p class="dish-desc">Twenty-eight-day dry-aged highland lamb loin coated in toasted Gaziantep pistachio ash and wild mountain oregano. Accompanied by ember-roasted heirloom rainbow carrots, aged pomegranate reduction, and crisp aeroponic marjoram leaves.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="dish-card">
+        <img src="images/dish-dessert.jpg" alt="Finike Citrus and Olive Oil Semifreddo Dessert">
+        <div class="dish-body">
+          <div>
+            <span class="freq-badge sans">Acoustic Pairing: 528 Hz &bull; Crystalline Citrus Tone</span>
+            <div class="dish-header">
+              <h3>Finike Blood Orange &amp; Basil Semifreddo</h3>
+              <span class="price sans">&euro;22</span>
+            </div>
+            <p class="dish-desc">Artisanal olive oil and Finike blood orange semifreddo crowned with sugar-crystallized Genovese basil leaves harvested tableside, citrus caviar pearls, and a delicate burnt-thyme honey lace tuile.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+<!-- 4. REALISTIC EXTERIOR & INTERIOR IMAGES -->
+<section id="spaces">
+  <span class="section-label sans">03 &mdash; Biophilic Architecture</span>
+  <h2>Exterior &amp; Interior Spaces</h2>
+  <p style="max-width: 760px; color: var(--muted);">Designed with locally quarried Antalya travertine limestone, brushed copper acoustic baffles, and floor-to-ceiling vertical aeroponic gardens that naturally regulate indoor humidity and oxygen levels.</p>
+
+  <div class="gallery-grid">
+    <figure class="gallery-item">
+      <img src="images/exterior.jpg" alt="TERRAVOX Exterior Facade at Twilight">
+      <figcaption><strong>Exterior Courtyard &amp; Living Facade:</strong> Curved brushed-copper terraces wrapped in cascading Mediterranean botanicals and reflective water basins overlooking the Konyaalt&#305; coastline.</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="images/interior.jpg" alt="TERRAVOX Interior Dining Room with Hydroponic Wall">
+      <figcaption><strong>Main Sensory Dining Hall:</strong> Custom walnut tables equipped with brushed brass acoustic resonance plates sit beside our illuminated five-tier aeroponic herb sanctuary and open pass kitchen.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 5. EMBEDDED PROMOTIONAL VIDEO (MAX 2 MINS) -->
+<div class="video-section" id="film">
+  <div class="video-inner">
+    <span class="section-label sans">04 &mdash; Sensory Documentary (01:45)</span>
+    <h2>Inside the TERRAVOX Experience</h2>
+    <p style="color: #D6D1C7; max-width: 680px; margin: 0 auto;">Discover how our culinary team harvests living botanicals directly from our dining hall walls and synchronizes sound frequencies with every course in this 1-minute 45-second showcase.</p>
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/d0tU18Ybcvk?rel=0&amp;modestbranding=1"
+        title="TERRAVOX Promotional Showcase Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="video-note sans">Runtime: 01:45 &bull; Filmed on location in Antalya, T&uuml;rkiye &bull; Subtitles available in English</p>
+  </div>
+</div>
+
+<!-- 3. CAPACITY, OPERATIONAL DATA & FOUNDERS / CHEF -->
+<section id="operations">
+  <span class="section-label sans">05 &mdash; Operational Blueprint &amp; Leadership</span>
+  <h2>Restaurant Capacity &amp; Spatial Metrics</h2>
+  <p style="max-width: 760px; color: var(--muted);">TERRAVOX is engineered for intimate, unhurried multi-sensory dining while maintaining precision kitchen and floor workflows.</p>
+
+  <div class="metrics-grid">
+    <div class="metric-box">
+      <span class="metric-value">18 Tables</span>
+      <span class="metric-label sans">Total Dining Capacity (56 Seats)</span>
+    </div>
+    <div class="metric-box">
+      <span class="metric-value">24 Staff</span>
+      <span class="metric-label sans">11 Culinary &bull; 10 Service &bull; 3 Agro-Tech</span>
+    </div>
+    <div class="metric-box">
+      <span class="metric-value">420 m&sup2;</span>
+      <span class="metric-label sans">260 m&sup2; Hall &bull; 95 m&sup2; Kitchen &bull; 65 m&sup2; Terrace</span>
+    </div>
+    <div class="metric-box">
+      <span class="metric-value">2.1 Turns / Day</span>
+      <span class="metric-label sans">~115 Daily Guests (Lunch &amp; Tasting Dinner)</span>
+    </div>
+  </div>
+
+  <h2 style="margin-top: 2rem;">Founders &amp; Executive Leadership</h2>
+  <div class="founders-grid">
+    <div class="founder-card">
+      <span class="founder-role sans">Co-Founder &amp; Executive Head Chef</span>
+      <h3>Onur Civan</h3>
+      <p>Trained in Mediterranean gastronomy and food science in Antalya, Onur leads culinary R&amp;D at TERRAVOX. He pioneers zero-waste coastal foraging, dry-aging techniques, and flavor-frequency pairing protocols across the seasonal tasting menu.</p>
+    </div>
+    <div class="founder-card">
+      <span class="founder-role sans">Co-Founder &amp; Director of Guest Experience</span>
+      <h3>Furkan Uslu</h3>
+      <p>Furkan oversees front-of-house choreography, acoustic table calibration, and sommelier pairings. His hospitality philosophy ensures that technology remains invisible while human warmth defines every guest interaction.</p>
+    </div>
+    <div class="founder-card">
+      <span class="founder-role sans">Co-Founder &amp; Head of Aeroponic Systems</span>
+      <h3>Murat Efe Er&uuml;nsal</h3>
+      <p>Murat manages TERRAVOX's closed-loop vertical agriculture infrastructure and operational sustainability metrics, cultivating over 45 rare Anatolian micro-herbs and edible flowers inside the restaurant year-round.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION & CONTACT -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h4>TERRAVOX Antalya</h4>
+      <p>Bio-Acoustic &amp; Aeroponic Fine Dining</p>
+      <p>G&uuml;rsu Mahallesi, Akdeniz Bulvar&#305; No: 148</p>
+      <p>07070 Konyaalt&#305; / Antalya, T&uuml;rkiye</p>
+    </div>
+    <div>
+      <h4>Hours &amp; Reservations</h4>
+      <p>Tuesday &ndash; Sunday: 13:00 &ndash; 23:30</p>
+      <p>Monday: Closed (Aeroponic Harvest &amp; Tuning)</p>
+      <p>Average Dining Duration: 110 Minutes</p>
+    </div>
+    <div>
+      <h4>Direct Contact</h4>
+      <p>Reservations: +90 (242) 555 01 98</p>
+      <p>Concierge Email: concierge@terravox-dining.com</p>
+      <p>Press &amp; Private Events: studio@terravox-dining.com</p>
+    </div>
+  </div>
+  <div class="copyright sans">
+    &copy; 2026 TERRAVOX Gastronomy Group &mdash; Founded by Onur Civan, Furkan Uslu &amp; Murat Efe Er&uuml;nsal. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
